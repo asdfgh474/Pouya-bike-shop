@@ -255,11 +255,14 @@ function rendercustomers() {
         item.appendChild(deletebutton);
 
         deletebutton.addEventListener("click",function() {
-            customers.splice(index, 1);
+            const answer=confirm("are you sure you want to delete this customer?");
 
-            localStorage.setItem("customers",JSON.stringify(customers));
+            if (answer===true) {
+                customers.splice(index, 1);
+                localStorage.setItem("customers",JSON.stringify(customers));
 
-            rendercustomers();
+                rendercustomers();
+            }
         });
 
         const editbutton=document.createElement("button");
@@ -271,7 +274,7 @@ function rendercustomers() {
 
             const choice= prompt("1:edit name\n 2:edit phone");
 
-            if(choice===1) {const newname=prompt
+            if(choice==="1") {const newname=prompt
             ("enter your new name");
 
             if (newname !==null && newname.trim() !=="")
@@ -285,7 +288,7 @@ function rendercustomers() {
             else {alert("invailc choice!")}
         }
 
-        else if(choice===2) {
+        else if(choice==="2") {
             const newphone=prompt("enteer your new phone number");
 
             if(newphone !==null && /^09[0-9]{9}$/.test(newphone.trim())) {
